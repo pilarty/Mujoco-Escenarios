@@ -61,6 +61,6 @@ barrido_al_back: false                    # false: las fotos del barrido no se m
 
 # ---------------------------------------------------------------------------------------------------------------------------
 # PLANO Y RECORRIDO PARA EL FRONT: el front dibuja el mapa con las celdas de pared que manda el robot y el camino con su posicion.
-plano_al_back: false     # false: no se manda ni el mapa de paredes ni la posicion
+plano_al_back: true     # false: no se manda ni el mapa de paredes ni la posicion
 plano_cada_s: 5        # cada cuantos segundos de simulacion se vuelve a mandar el mapa de paredes mientras crece
-pose_al_back: false      # mandar la posicion del robot cada 0.5 s (el recorrido del front)
+pose_al_back: true      # mandar la posicion del robot cada 0.5 s (el recorrido del front)

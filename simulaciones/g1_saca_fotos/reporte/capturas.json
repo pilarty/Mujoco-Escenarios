@@ -3734,5 +3734,709 @@
     "x": -2.7669227988537153,
     "y": 6.984224021702134,
     "image": "images/fina_h3_der_step_044381.png"
+  },
+  {
+    "id": "inspeccion_000",
+    "frame": 634,
+    "timestamp": 1796584636.068337,
+    "x": -1.0995834274069776,
+    "y": 1.0027347239698619,
+    "image": "images/inspeccion_000_step_000634.png"
+  },
+  {
+    "id": "inspeccion_001",
+    "frame": 1129,
+    "timestamp": 1796584664.0937424,
+    "x": -1.5694965745754803,
+    "y": -0.7278231064985224,
+    "image": "images/inspeccion_001_step_001129.png"
+  },
+  {
+    "id": "inspeccion_002",
+    "frame": 1357,
+    "timestamp": 1796584675.734406,
+    "x": -0.6290785574139002,
+    "y": -0.394023928136927,
+    "image": "images/inspeccion_002_step_001357.png"
+  },
+  {
+    "id": "inspeccion_003",
+    "frame": 1693,
+    "timestamp": 1796584695.299239,
+    "x": -0.03389065916862699,
+    "y": -0.27173554438625647,
+    "image": "images/inspeccion_003_step_001693.png"
+  },
+  {
+    "id": "inspeccion_004",
+    "frame": 1933,
+    "timestamp": 1796584710.0942495,
+    "x": -0.6454136957560909,
+    "y": -0.0876872055768351,
+    "image": "images/inspeccion_004_step_001933.png"
+  },
+  {
+    "id": "fina_h1_general",
+    "frame": 2364,
+    "timestamp": 1796584730.9676278,
+    "x": -1.1637139709384556,
+    "y": 0.5738755006145578,
+    "image": "images/fina_h1_general_step_002364.png"
+  },
+  {
+    "id": "fina_h1_der",
+    "frame": 2799,
+    "timestamp": 1796584768.0647945,
+    "x": -0.49512440060880636,
+    "y": 0.04869840992683086,
+    "image": "images/fina_h1_der_step_002799.png"
+  },
+  {
+    "id": "fina_h2_general",
+    "frame": 3925,
+    "timestamp": 1796584841.7675958,
+    "x": -0.24008694781429496,
+    "y": 0.2251191114225416,
+    "image": "images/fina_h2_general_step_003925.png"
+  },
+  {
+    "id": "fina_h2_cerca",
+    "frame": 4062,
+    "timestamp": 1796584859.1816235,
+    "x": 0.033340196209107,
+    "y": 0.22323496763045897,
+    "image": "images/fina_h2_cerca_step_004062.png"
+  },
+  {
+    "id": "fina_h2_izq",
+    "frame": 4249,
+    "timestamp": 1796584880.1642642,
+    "x": -0.009226850314762391,
+    "y": 0.48558650071939663,
+    "image": "images/fina_h2_izq_step_004249.png"
+  },
+  {
+    "id": "fina_h2_der",
+    "frame": 4659,
+    "timestamp": 1796584915.615328,
+    "x": 0.2370337145984689,
+    "y": -0.7577236873098067,
+    "image": "images/fina_h2_der_step_004659.png"
+  },
+  {
+    "id": "inspeccion_000",
+    "frame": 634,
+    "timestamp": 1796585132.5794573,
+    "x": -1.0995834274069776,
+    "y": 1.0027347239698619,
+    "image": "images/inspeccion_000_step_000634.png"
+  },
+  {
+    "id": "inspeccion_001",
+    "frame": 1129,
+    "timestamp": 1796585162.2931428,
+    "x": -1.5694965745754803,
+    "y": -0.7278231064985224,
+    "image": "images/inspeccion_001_step_001129.png"
+  },
+  {
+    "id": "inspeccion_002",
+    "frame": 1357,
+    "timestamp": 1796585175.4301205,
+    "x": -0.6290785574139002,
+    "y": -0.394023928136927,
+    "image": "images/inspeccion_002_step_001357.png"
+  },
+  {
+    "id": "inspeccion_003",
+    "frame": 1693,
+    "timestamp": 1796585197.0204282,
+    "x": -0.03389065916862699,
+    "y": -0.27173554438625647,
+    "image": "images/inspeccion_003_step_001693.png"
+  },
+  {
+    "id": "inspeccion_004",
+    "frame": 1933,
+    "timestamp": 1796585208.5713553,
+    "x": -0.6454136957560909,
+    "y": -0.0876872055768351,
+    "image": "images/inspeccion_004_step_001933.png"
+  },
+  {
+    "id": "fina_h1_general",
+    "frame": 2364,
+    "timestamp": 1796585233.4739585,
+    "x": -1.1637139709384556,
+    "y": 0.5738755006145578,
+    "image": "images/fina_h1_general_step_002364.png"
+  },
+  {
+    "id": "fina_h1_der",
+    "frame": 2799,
+    "timestamp": 1796585274.1388535,
+    "x": -0.49512440060880636,
+    "y": 0.04869840992683086,
+    "image": "images/fina_h1_der_step_002799.png"
+  },
+  {
+    "id": "fina_h2_general",
+    "frame": 3925,
+    "timestamp": 1796585352.1906054,
+    "x": -0.24008694781429496,
+    "y": 0.2251191114225416,
+    "image": "images/fina_h2_general_step_003925.png"
+  },
+  {
+    "id": "fina_h2_cerca",
+    "frame": 4062,
+    "timestamp": 1796585371.8215637,
+    "x": 0.033340196209107,
+    "y": 0.22323496763045897,
+    "image": "images/fina_h2_cerca_step_004062.png"
+  },
+  {
+    "id": "fina_h2_izq",
+    "frame": 4249,
+    "timestamp": 1796585394.7001076,
+    "x": -0.009226850314762391,
+    "y": 0.48558650071939663,
+    "image": "images/fina_h2_izq_step_004249.png"
+  },
+  {
+    "id": "fina_h2_der",
+    "frame": 4659,
+    "timestamp": 1796585430.7523625,
+    "x": 0.2370337145984689,
+    "y": -0.7577236873098067,
+    "image": "images/fina_h2_der_step_004659.png"
+  },
+  {
+    "id": "inspeccion_000",
+    "frame": 634,
+    "timestamp": 1796587136.9701588,
+    "x": -1.0995834274069776,
+    "y": 1.0027347239698619,
+    "image": "images/inspeccion_000_step_000634.png"
+  },
+  {
+    "id": "inspeccion_001",
+    "frame": 1129,
+    "timestamp": 1796587146.987907,
+    "x": -1.5694965745754803,
+    "y": -0.7278231064985224,
+    "image": "images/inspeccion_001_step_001129.png"
+  },
+  {
+    "id": "inspeccion_002",
+    "frame": 1357,
+    "timestamp": 1796587151.7666845,
+    "x": -0.6290785574139002,
+    "y": -0.394023928136927,
+    "image": "images/inspeccion_002_step_001357.png"
+  },
+  {
+    "id": "inspeccion_003",
+    "frame": 1693,
+    "timestamp": 1796587158.4698498,
+    "x": -0.03389065916862699,
+    "y": -0.27173554438625647,
+    "image": "images/inspeccion_003_step_001693.png"
+  },
+  {
+    "id": "inspeccion_004",
+    "frame": 1933,
+    "timestamp": 1796587163.1090891,
+    "x": -0.6454136957560909,
+    "y": -0.0876872055768351,
+    "image": "images/inspeccion_004_step_001933.png"
+  },
+  {
+    "id": "inspeccion_000",
+    "frame": 634,
+    "timestamp": 1796587226.925798,
+    "x": -1.0995834274069776,
+    "y": 1.0027347239698619,
+    "image": "images/inspeccion_000_step_000634.png"
+  },
+  {
+    "id": "inspeccion_001",
+    "frame": 1129,
+    "timestamp": 1796587236.0056071,
+    "x": -1.5694965745754803,
+    "y": -0.7278231064985224,
+    "image": "images/inspeccion_001_step_001129.png"
+  },
+  {
+    "id": "inspeccion_002",
+    "frame": 1357,
+    "timestamp": 1796587240.155648,
+    "x": -0.6290785574139002,
+    "y": -0.394023928136927,
+    "image": "images/inspeccion_002_step_001357.png"
+  },
+  {
+    "id": "inspeccion_003",
+    "frame": 1693,
+    "timestamp": 1796587246.1406505,
+    "x": -0.03389065916862699,
+    "y": -0.27173554438625647,
+    "image": "images/inspeccion_003_step_001693.png"
+  },
+  {
+    "id": "inspeccion_004",
+    "frame": 1933,
+    "timestamp": 1796587250.3059793,
+    "x": -0.6454136957560909,
+    "y": -0.0876872055768351,
+    "image": "images/inspeccion_004_step_001933.png"
+  },
+  {
+    "id": "inspeccion_000",
+    "frame": 634,
+    "timestamp": 1796588283.0522106,
+    "x": -1.0995834274069776,
+    "y": 1.0027347239698619,
+    "image": "images/inspeccion_000_step_000634.png"
+  },
+  {
+    "id": "inspeccion_001",
+    "frame": 1129,
+    "timestamp": 1796588312.950492,
+    "x": -1.5694965745754803,
+    "y": -0.7278231064985224,
+    "image": "images/inspeccion_001_step_001129.png"
+  },
+  {
+    "id": "inspeccion_002",
+    "frame": 1357,
+    "timestamp": 1796588324.4449651,
+    "x": -0.6290785574139002,
+    "y": -0.394023928136927,
+    "image": "images/inspeccion_002_step_001357.png"
+  },
+  {
+    "id": "inspeccion_003",
+    "frame": 1693,
+    "timestamp": 1796588342.7848186,
+    "x": -0.03389065916862699,
+    "y": -0.27173554438625647,
+    "image": "images/inspeccion_003_step_001693.png"
+  },
+  {
+    "id": "inspeccion_004",
+    "frame": 1933,
+    "timestamp": 1796588354.4366896,
+    "x": -0.6454136957560909,
+    "y": -0.0876872055768351,
+    "image": "images/inspeccion_004_step_001933.png"
+  },
+  {
+    "id": "fina_h1_general",
+    "frame": 2364,
+    "timestamp": 1796588377.6331038,
+    "x": -1.1637139709384556,
+    "y": 0.5738755006145578,
+    "image": "images/fina_h1_general_step_002364.png"
+  },
+  {
+    "id": "fina_h1_der",
+    "frame": 2799,
+    "timestamp": 1796588410.6849203,
+    "x": -0.49512440060880636,
+    "y": 0.04869840992683086,
+    "image": "images/fina_h1_der_step_002799.png"
+  },
+  {
+    "id": "fina_h2_general",
+    "frame": 3925,
+    "timestamp": 1796588478.1589901,
+    "x": -0.24008694781429496,
+    "y": 0.2251191114225416,
+    "image": "images/fina_h2_general_step_003925.png"
+  },
+  {
+    "id": "fina_h2_cerca",
+    "frame": 4062,
+    "timestamp": 1796588494.7634954,
+    "x": 0.033340196209107,
+    "y": 0.22323496763045897,
+    "image": "images/fina_h2_cerca_step_004062.png"
+  },
+  {
+    "id": "fina_h2_izq",
+    "frame": 4249,
+    "timestamp": 1796588512.5961533,
+    "x": -0.009226850314762391,
+    "y": 0.48558650071939663,
+    "image": "images/fina_h2_izq_step_004249.png"
+  },
+  {
+    "id": "fina_h2_der",
+    "frame": 4659,
+    "timestamp": 1796588543.6969187,
+    "x": 0.2370337145984689,
+    "y": -0.7577236873098067,
+    "image": "images/fina_h2_der_step_004659.png"
+  },
+  {
+    "id": "inspeccion_000",
+    "frame": 344,
+    "timestamp": 1796588642.6283455,
+    "x": 0.35837145480677585,
+    "y": -0.24596607991597388,
+    "image": "images/inspeccion_000_step_000344.png"
+  },
+  {
+    "id": "inspeccion_001",
+    "frame": 607,
+    "timestamp": 1796588656.5187752,
+    "x": -0.41425753031938617,
+    "y": -1.2919404924261073,
+    "image": "images/inspeccion_001_step_000607.png"
+  },
+  {
+    "id": "inspeccion_002",
+    "frame": 1120,
+    "timestamp": 1796588676.4032483,
+    "x": -0.3878666587080275,
+    "y": 0.39957287605707414,
+    "image": "images/inspeccion_002_step_001120.png"
+  },
+  {
+    "id": "inspeccion_003",
+    "frame": 1347,
+    "timestamp": 1796588686.589695,
+    "x": -0.05991109686077174,
+    "y": 0.9893800882301876,
+    "image": "images/inspeccion_003_step_001347.png"
+  },
+  {
+    "id": "inspeccion_004",
+    "frame": 1929,
+    "timestamp": 1796588707.3919885,
+    "x": 0.04079579843081896,
+    "y": -2.3419395455834637,
+    "image": "images/inspeccion_004_step_001929.png"
+  },
+  {
+    "id": "inspeccion_005",
+    "frame": 2333,
+    "timestamp": 1796588722.685984,
+    "x": 0.12982075038986984,
+    "y": -2.012342393923791,
+    "image": "images/inspeccion_005_step_002333.png"
+  },
+  {
+    "id": "inspeccion_006",
+    "frame": 3169,
+    "timestamp": 1796588750.2796597,
+    "x": 0.3127756990660937,
+    "y": -1.6750399283632886,
+    "image": "images/inspeccion_006_step_003169.png"
+  },
+  {
+    "id": "fina_h3_general",
+    "frame": 3859,
+    "timestamp": 1796588773.2808805,
+    "x": 0.39369121654371636,
+    "y": -1.5967333633057563,
+    "image": "images/fina_h3_general_step_003859.png"
+  },
+  {
+    "id": "fina_h3_izq",
+    "frame": 4257,
+    "timestamp": 1796588793.8918107,
+    "x": 1.1626014127245292,
+    "y": -1.9538965731437414,
+    "image": "images/fina_h3_izq_step_004257.png"
+  },
+  {
+    "id": "fina_h3_der",
+    "frame": 4836,
+    "timestamp": 1796588821.2267516,
+    "x": -0.9808423325017981,
+    "y": -2.5200279643199917,
+    "image": "images/fina_h3_der_step_004836.png"
+  },
+  {
+    "id": "fina_h9_general",
+    "frame": 5392,
+    "timestamp": 1796588851.193464,
+    "x": 1.1198545287664117,
+    "y": -2.62917746852555,
+    "image": "images/fina_h9_general_step_005392.png"
+  },
+  {
+    "id": "fina_h9_der",
+    "frame": 8766,
+    "timestamp": 1796588969.9585583,
+    "x": 0.3373313768005804,
+    "y": -2.397531061244695,
+    "image": "images/fina_h9_der_step_008766.png"
+  },
+  {
+    "id": "fina_h1_general",
+    "frame": 9154,
+    "timestamp": 1796588994.0260477,
+    "x": -0.16604127024138854,
+    "y": -1.7043953955999023,
+    "image": "images/fina_h1_general_step_009154.png"
+  },
+  {
+    "id": "fina_h1_izq",
+    "frame": 10195,
+    "timestamp": 1796589040.7700396,
+    "x": 0.5340990284436624,
+    "y": -2.4244144395420393,
+    "image": "images/fina_h1_izq_step_010195.png"
+  },
+  {
+    "id": "fina_h10_general",
+    "frame": 11106,
+    "timestamp": 1796589084.1764882,
+    "x": -1.7398512332334044,
+    "y": -0.6831533892441372,
+    "image": "images/fina_h10_general_step_011106.png"
+  },
+  {
+    "id": "fina_h10_izq",
+    "frame": 12156,
+    "timestamp": 1796589127.8691328,
+    "x": -1.1530283633901994,
+    "y": -2.0230592544516868,
+    "image": "images/fina_h10_izq_step_012156.png"
+  },
+  {
+    "id": "fina_h7_general",
+    "frame": 13119,
+    "timestamp": 1796589171.922882,
+    "x": -0.4186953866136628,
+    "y": 1.3613740458428925,
+    "image": "images/fina_h7_general_step_013119.png"
+  },
+  {
+    "id": "fina_h7_cerca",
+    "frame": 13482,
+    "timestamp": 1796589195.100683,
+    "x": -1.7196902168613561,
+    "y": 2.0550443875335396,
+    "image": "images/fina_h7_cerca_step_013482.png"
+  },
+  {
+    "id": "fina_h7_izq",
+    "frame": 13671,
+    "timestamp": 1796589211.5352643,
+    "x": -1.8770705107215875,
+    "y": 1.9229278100159872,
+    "image": "images/fina_h7_izq_step_013671.png"
+  },
+  {
+    "id": "fina_h7_der",
+    "frame": 14070,
+    "timestamp": 1796589235.2969093,
+    "x": -1.8434802570043993,
+    "y": 2.460708907010251,
+    "image": "images/fina_h7_der_step_014070.png"
+  },
+  {
+    "id": "fina_h8_general",
+    "frame": 14546,
+    "timestamp": 1796589263.0123992,
+    "x": -0.43949362541185627,
+    "y": 1.4129857616541108,
+    "image": "images/fina_h8_general_step_014546.png"
+  },
+  {
+    "id": "fina_h8_izq",
+    "frame": 14935,
+    "timestamp": 1796589286.9711518,
+    "x": -0.19541744004351708,
+    "y": 0.9117659464607458,
+    "image": "images/fina_h8_izq_step_014935.png"
+  },
+  {
+    "id": "fina_h5_general",
+    "frame": 15156,
+    "timestamp": 1796589305.5356898,
+    "x": -0.27088596929191855,
+    "y": 1.2996399217691215,
+    "image": "images/fina_h5_general_step_015156.png"
+  },
+  {
+    "id": "fina_h5_izq",
+    "frame": 15651,
+    "timestamp": 1796589333.1997197,
+    "x": -1.6971135834122126,
+    "y": 1.6678263269854448,
+    "image": "images/fina_h5_izq_step_015651.png"
+  },
+  {
+    "id": "fina_h5_der",
+    "frame": 16202,
+    "timestamp": 1796589363.4614246,
+    "x": 0.3114341800970407,
+    "y": 2.0373475523528164,
+    "image": "images/fina_h5_der_step_016202.png"
+  },
+  {
+    "id": "fina_h6_general",
+    "frame": 16745,
+    "timestamp": 1796589393.480028,
+    "x": 0.9269870751855847,
+    "y": 0.7977882217252671,
+    "image": "images/fina_h6_general_step_016745.png"
+  },
+  {
+    "id": "fina_h6_izq",
+    "frame": 17093,
+    "timestamp": 1796589417.2654548,
+    "x": -0.045239982234843316,
+    "y": 1.3401418916065768,
+    "image": "images/fina_h6_izq_step_017093.png"
+  },
+  {
+    "id": "fina_h2_general",
+    "frame": 17468,
+    "timestamp": 1796589442.9561267,
+    "x": 0.20073210626767402,
+    "y": 0.18263501787269365,
+    "image": "images/fina_h2_general_step_017468.png"
+  },
+  {
+    "id": "fina_h2_cerca",
+    "frame": 17599,
+    "timestamp": 1796589458.1780171,
+    "x": 0.3692455823488348,
+    "y": 0.1541614815230106,
+    "image": "images/fina_h2_cerca_step_017599.png"
+  },
+  {
+    "id": "fina_h2_izq",
+    "frame": 18651,
+    "timestamp": 1796589501.315554,
+    "x": 0.511767022699287,
+    "y": 0.9199072547782445,
+    "image": "images/fina_h2_izq_step_018651.png"
+  },
+  {
+    "id": "fina_h2_der",
+    "frame": 19326,
+    "timestamp": 1796589531.9928918,
+    "x": 1.648955033471664,
+    "y": -1.594475765911338,
+    "image": "images/fina_h2_der_step_019326.png"
+  },
+  {
+    "id": "fina_h4_general",
+    "frame": 19871,
+    "timestamp": 1796589560.7966194,
+    "x": 0.5255320552438244,
+    "y": -1.8412410327604316,
+    "image": "images/fina_h4_general_step_019871.png"
+  },
+  {
+    "id": "fina_h4_izq",
+    "frame": 20395,
+    "timestamp": 1796589586.7721994,
+    "x": 1.8146545710037119,
+    "y": -0.848523866250001,
+    "image": "images/fina_h4_izq_step_020395.png"
+  },
+  {
+    "id": "fina_h4_der",
+    "frame": 20949,
+    "timestamp": 1796589612.673491,
+    "x": 0.28182781370252885,
+    "y": -2.6659399481913786,
+    "image": "images/fina_h4_der_step_020949.png"
+  },
+  {
+    "id": "inspeccion_000",
+    "frame": 634,
+    "timestamp": 1796592883.7880392,
+    "x": -1.0995834274069776,
+    "y": 1.0027347239698619,
+    "image": "images/inspeccion_000_step_000634.png"
+  },
+  {
+    "id": "inspeccion_001",
+    "frame": 1129,
+    "timestamp": 1796592907.5350895,
+    "x": -1.5694965745754803,
+    "y": -0.7278231064985224,
+    "image": "images/inspeccion_001_step_001129.png"
+  },
+  {
+    "id": "inspeccion_002",
+    "frame": 1357,
+    "timestamp": 1796592917.7957697,
+    "x": -0.6290785574139002,
+    "y": -0.394023928136927,
+    "image": "images/inspeccion_002_step_001357.png"
+  },
+  {
+    "id": "inspeccion_003",
+    "frame": 1693,
+    "timestamp": 1796592934.457237,
+    "x": -0.03389065916862699,
+    "y": -0.27173554438625647,
+    "image": "images/inspeccion_003_step_001693.png"
+  },
+  {
+    "id": "inspeccion_004",
+    "frame": 1933,
+    "timestamp": 1796592945.344139,
+    "x": -0.6454136957560909,
+    "y": -0.0876872055768351,
+    "image": "images/inspeccion_004_step_001933.png"
+  },
+  {
+    "id": "fina_h1_general",
+    "frame": 2364,
+    "timestamp": 1796592964.3153179,
+    "x": -1.1637139709384556,
+    "y": 0.5738755006145578,
+    "image": "images/fina_h1_general_step_002364.png"
+  },
+  {
+    "id": "fina_h1_der",
+    "frame": 2799,
+    "timestamp": 1796592990.7508605,
+    "x": -0.49512440060880636,
+    "y": 0.04869840992683086,
+    "image": "images/fina_h1_der_step_002799.png"
+  },
+  {
+    "id": "fina_h2_general",
+    "frame": 3925,
+    "timestamp": 1796593056.102308,
+    "x": -0.24008694781429496,
+    "y": 0.2251191114225416,
+    "image": "images/fina_h2_general_step_003925.png"
+  },
+  {
+    "id": "fina_h2_cerca",
+    "frame": 4062,
+    "timestamp": 1796593070.0496316,
+    "x": 0.033340196209107,
+    "y": 0.22323496763045897,
+    "image": "images/fina_h2_cerca_step_004062.png"
+  },
+  {
+    "id": "fina_h2_izq",
+    "frame": 4249,
+    "timestamp": 1796593087.0795448,
+    "x": -0.009226850314762391,
+    "y": 0.48558650071939663,
+    "image": "images/fina_h2_izq_step_004249.png"
+  },
+  {
+    "id": "fina_h2_der",
+    "frame": 4659,
+    "timestamp": 1796593114.4551878,
+    "x": 0.2370337145984689,
+    "y": -0.7577236873098067,
+    "image": "images/fina_h2_der_step_004659.png"
   }
 ]
