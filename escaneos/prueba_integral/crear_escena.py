@@ -22,6 +22,7 @@ ap.add_argument("--escala", type=float, required=True)
 ap.add_argument("--partes", type=int, required=True)
 ap.add_argument("--paso", type=float, default=0.25)
 ap.add_argument("--textura", type=int, help="lado maximo de las texturas en pixeles (se guardan achicadas en escaneos/<carpeta>/mj_<lado>), para ahorrar memoria")
+ap.add_argument("--abierto", action="store_true", help="acepta arranques con aberturas (ventanas o huecos sin pared): una direccion sin pared cuenta como 10 m libres")
 ap.add_argument("--piso", type=float, help="altura del piso del escaneo (m); sin esto, la mediana de las alturas del piso medidas")
 a = ap.parse_args()
 
@@ -64,7 +65,11 @@ for x in np.arange(lo[0] + 0.5, hi[0] - 0.5, a.paso):
         piso = zp + 1.0 - dpiso
         c = np.array([x, y, piso + 1.0])
         dist = np.array([rayo(c, [math.cos(t), math.sin(t), 0]) for t in np.linspace(0, 2 * math.pi, 24, endpoint=False)])
-        if (dist < 0).any():
+        if a.abierto:
+            if (dist < 0).mean() > 0.25:
+                continue
+            dist = np.where(dist < 0, 10.0, dist)
+        elif (dist < 0).any():
             continue
         candidatos.append((float(dist.min()), x, y, piso))
 if not candidatos:

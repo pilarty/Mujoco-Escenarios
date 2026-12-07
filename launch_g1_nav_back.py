@@ -5,6 +5,7 @@ Necesita el backend prendido (python main.py en g1-inspection-backend). No hace 
 
 Uso:  .venv\\Scripts\\python launch_g1_nav_back.py              (dormitorio)
       .venv\\Scripts\\python launch_g1_nav_back.py hospital
+Salas: edificio (el de Christian), dormitorio, hospital, ruina, abandonada, tottie
 Opcional: G1_BACKEND=http://otra-pc:8000 para usar un backend en otra computadora."""
 import os
 import runpy
@@ -14,7 +15,8 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 os.chdir(AQUI)
 sys.path.insert(0, AQUI)
 
-SALAS = {"dormitorio": "escaneo_dormitorio", "hospital": "escaneo_hospital"}
+SALAS = {"edificio": "edificio_informe", "dormitorio": "escaneo_dormitorio", "hospital": "escaneo_hospital",
+         "ruina": "escaneo_ruina", "abandonada": "escaneo_abandonada", "tottie": "escaneo_tottie"}
 sala = sys.argv[1] if len(sys.argv) > 1 else "dormitorio"
 if sala not in SALAS:
     raise SystemExit(f"sala desconocida: {sala}. Opciones: {', '.join(SALAS)}")
