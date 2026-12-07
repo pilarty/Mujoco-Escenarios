@@ -12,6 +12,7 @@ El formato de las llamadas es codec_navegacion.py, copia identica del que tiene 
 Uso: import navegacion_back; navegacion_back.activar()  antes de correr launch_g1_nav.py (lo hace launch_g1_nav_back.py)."""
 import atexit
 import os
+import sys
 import time
 
 import numpy as np
@@ -28,10 +29,18 @@ _params = {}
 def llamar(nombre, *args):
     """Manda el calculo al backend y devuelve el resultado. Si el backend no contesta, corta la simulacion con un mensaje claro."""
     t0 = time.perf_counter()
-    try:
-        r = _sesion.post(URL + nombre, data=codec.empaquetar(args), timeout=120)
-    except requests.exceptions.RequestException as e:
-        raise SystemExit(f"[back] el backend no contesta en {URL} ({e}). Prende el backend (python main.py) y volve a correr.")
+    datos = codec.empaquetar(args)
+    for intento in range(3):   # el back cierra las conexiones quietas: si justo se corto, se reintenta con una nueva
+        try:
+            r = _sesion.post(URL + nombre, data=datos, timeout=120)
+            break
+        except requests.exceptions.ConnectionError as e:
+            if intento == 2:
+                raise SystemExit(f"[back] el backend no contesta en {URL} ({e}). Prende el backend (python main.py) y volve a correr.")
+            print(f"[back] se corto la conexion con el backend en '{nombre}', reintento", flush=True)
+            time.sleep(1)
+        except requests.exceptions.RequestException as e:
+            raise SystemExit(f"[back] el backend no contesta en {URL} ({e}). Prende el backend (python main.py) y volve a correr.")
     if r.status_code != 200:
         raise SystemExit(f"[back] el backend rechazo '{nombre}': {r.status_code} {r.text[:200]}")
     resp = codec.desempaquetar(r.content)
@@ -57,6 +66,11 @@ def _resumen():
 
 
 def activar():
+    raiz = os.path.dirname(os.path.abspath(__file__))
+    for carpeta in ("navegacion", "inspeccion_danos"):   # donde estan los modulos desde que se ordeno el repo
+        ruta = os.path.join(raiz, carpeta)
+        if ruta not in sys.path:
+            sys.path.insert(0, ruta)
     import cobertura
     import exploracion
     import inspeccion

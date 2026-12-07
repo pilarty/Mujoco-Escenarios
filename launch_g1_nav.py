@@ -171,7 +171,11 @@ def cargar_mision(nav_config_path):
     """Intenta traer la misión (waypoints, arrival_radius, pause_duration)
     desde el backend (GET /mission). Si el backend no está corriendo o
     todavía no se definió ninguna misión, cae al yaml local (misma
-    lógica que ya usa esta caminata cuando el backend no responde)."""
+    lógica que ya usa esta caminata cuando el backend no responde).
+    Con 'explorar: true' no se pide nada: el robot elige solo a donde ir."""
+    nav_cfg = load_yaml(nav_config_path)
+    if nav_cfg.get("explorar"):
+        return [[0.0, 0.0]], nav_cfg["arrival_radius"], nav_cfg["pause_duration"]
     try:
         resp = requests.get(BACKEND_MISSION_URL, timeout=3)
         resp.raise_for_status()
