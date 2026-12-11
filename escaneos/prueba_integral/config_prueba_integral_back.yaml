@@ -56,6 +56,7 @@ fina_angulo_grados: 30                   # angulo de las fotos de costado respec
 fina_cerca_m: 1.0                        # distancia minima de la foto de cerca (m); si el dano es alto, queda mas lejos (la camara no se inclina)
 fina_grilla: [8, 6]                      # con que grilla se afina DONDE esta el dano en la foto general y en la de cerca
 fina_recorte: true                       # recortar la foto alrededor del dano antes de mandarla (el back la achica a 224 x 224)
+fina_recorte_min: 0.75                   # el recorte nunca es menor que 3/4 del alto de la foto (0: sin minimo; antes quedaba en 224 px), para que no se vea ampliado
 fina_clasificar_en_back: false           # false: el back se usa tal cual esta (no se le manda ningun campo nuevo). true: manda 'clasificar_siempre', que solo sirve si el back lo tiene
 fina_max_s: 900                          # segundos de simulacion maximos para toda la inspeccion fina
 barrido_al_back: false                    # false: las fotos del barrido no se mandan al back (solo las de la inspeccion fina)

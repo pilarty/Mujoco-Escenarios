@@ -1,6 +1,7 @@
 """Inspeccion de paredes: despues de explorar, el robot va eligiendo puntos de vista que cubran la mayor cantidad de pared sin inspeccionar,
 se orienta hacia ella, se frena y saca la foto. Cada foto suma a la cobertura (cobertura.py) solo si la profundidad confirma que vio la pared.
 Termina cuando ningun punto de vista nuevo suma lo suficiente."""
+import os
 import time
 
 import numpy as np
@@ -42,7 +43,7 @@ def inspeccion_crear(cfg=None):
     T_QUIETO = cfg.get("inspeccion_t_quieto", T_QUIETO)
     cobertura.DIST_MAX = cfg.get("inspeccion_dist_max", cobertura.DIST_MAX)
     return {"vp": None, "n": 0, "intentos": {}, "terminada": False, "listo": False, "t_ok": None,
-            "objetivo": cfg.get("inspeccion_cobertura_objetivo"), "t0": None, "t_ult": 0.0}
+            "objetivo": float(os.environ["G1_COBERTURA_OBJETIVO"]) if os.environ.get("G1_COBERTURA_OBJETIVO") else cfg.get("inspeccion_cobertura_objetivo"), "t0": None, "t_ult": 0.0}
 
 
 def pendientes(cob, ins):

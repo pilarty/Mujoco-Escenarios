@@ -42,6 +42,7 @@ def fina_crear(cfg, dn, url, carpeta):
       fina_cerca_m:               distancia minima de la foto "de cerca" (puede ser mayor si el dano es alto)
       fina_grilla:                [columnas, filas] con que se afina la ubicacion del dano en la foto general y en la de cerca
       fina_recorte:               true: a las fotos que van al back se las recorta alrededor del dano (el back las achica a 224 x 224)
+      fina_recorte_min:           lado minimo del recorte como fraccion del lado corto de la foto (0: sin minimo; 0.5: nunca menos de la mitad)
       fina_clasificar_en_back:    false (por defecto): el back no se toca y se usa lo que conteste. true: ademas se manda el campo 'clasificar_siempre' (solo sirve si el back lo tiene)
       fina_max_s:                 s de simulacion maximos para toda la inspeccion fina"""
     if dn is None or not cfg.get("inspeccion_fina"):
@@ -53,12 +54,12 @@ def fina_crear(cfg, dn, url, carpeta):
     enviar = [str(p) for p in (cfg.get("fina_enviar") or pasos)]
     grilla = cfg.get("fina_grilla") or [8, 6]
     fi = {"url": url, "carpeta": carpeta, "pasos": pasos, "enviar": enviar, "ang": float(cfg.get("fina_angulo_grados", 30.0)),
-          "d_cerca": float(cfg.get("fina_cerca_m", 1.0)), "grilla": (int(grilla[0]), int(grilla[1])), "recorte": bool(cfg.get("fina_recorte", True)),
+          "d_cerca": float(cfg.get("fina_cerca_m", 1.0)), "grilla": (int(grilla[0]), int(grilla[1])), "recorte": bool(cfg.get("fina_recorte", True)), "recorte_min": float(cfg.get("fina_recorte_min", 0.0)),
           "clasificar": bool(cfg.get("fina_clasificar_en_back", False)), "max_s": float(cfg.get("fina_max_s", 900)),
           "iniciada": False, "terminada": False, "cola": [], "act": None, "total": 0, "hechos": [], "hilos": [], "t0": None, "t_fin": None,
           "n_fotos": 0, "lat": [], "errores": 0, "sin_clase": 0, "listos": 0}
     print(f"[g1_nav] inspeccion fina: fotos por hallazgo {', '.join(pasos)}; se mandan al back {', '.join(enviar)}; grilla de afinado {fi['grilla'][0]}x{fi['grilla'][1]}; "
-          f"recorte {'SI' if fi['recorte'] else 'no'}; el back se usa tal cual esta (clasifica cuando su detector lo pide); tiempo maximo {fi['max_s']:.0f} s")
+          f"recorte {'SI (minimo ' + format(fi['recorte_min'], '.0%') + ' de la foto)' if fi['recorte'] else 'no'}; el back se usa tal cual esta (clasifica cuando su detector lo pide); tiempo maximo {fi['max_s']:.0f} s")
     return fi
 
 
@@ -334,8 +335,9 @@ def _afinar(fi, dn, act, cam_pos, R_cam, pos_est, R_est, depth, f):
     return positivos, cols * filas
 
 
-def _recorte(img, zona, pos_est, R_est, f, forma_prof):
-    """La foto recortada (cuadrada) alrededor de la zona del dano, o la foto entera si el dano no se puede proyectar. El back achica todo a 224 x 224."""
+def _recorte(img, zona, pos_est, R_est, f, forma_prof, min_frac=0.0):
+    """La foto recortada (cuadrada) alrededor de la zona del dano, o la foto entera si el dano no se puede proyectar. El back achica todo a 224 x 224.
+    min_frac: el lado del recorte nunca es menor que esta fraccion del lado corto de la foto (0: sin minimo), para que no quede ampliado y pixelado."""
     alto_p, ancho_p = forma_prof
     esc = img.width / ancho_p
     esquinas = []
@@ -351,7 +353,7 @@ def _recorte(img, zona, pos_est, R_est, f, forma_prof):
     v = (alto_p / 2 - f * pc[:, 1] / fwd) * esc
     cx, cy = 0.5 * (u.min() + u.max()), 0.5 * (v.min() + v.max())
     lado = max(u.max() - u.min(), v.max() - v.min()) * (1 + 2 * MARGEN_RECORTE)
-    lado = float(np.clip(lado, LADO_MIN_PX, min(img.width, img.height)))
+    lado = float(np.clip(lado, max(LADO_MIN_PX, min_frac * min(img.width, img.height)), min(img.width, img.height)))
     x0 = float(np.clip(cx - lado / 2, 0, img.width - lado))
     y0 = float(np.clip(cy - lado / 2, 0, img.height - lado))
     return img.crop((int(round(x0)), int(round(y0)), int(round(x0 + lado)), int(round(y0 + lado))))
@@ -383,7 +385,7 @@ def fina_foto(fi, ins, slam, data, cam_id, torso_id, depth, f, img, registro, dn
     z = act["zona"]
     c = _centro(z)
     forma = depth.shape
-    envio = _recorte(img, z, pos_est, R_est, f, forma) if fi["recorte"] else img
+    envio = _recorte(img, z, pos_est, R_est, f, forma, fi["recorte_min"]) if fi["recorte"] else img
     fi["n_fotos"] += 1
     act["fotos"].append({"paso": info["paso"], "img": envio, "frame": registro["frame"], "timestamp": registro["timestamp"], "d": info["d"], "resp": None})
     vistos = []

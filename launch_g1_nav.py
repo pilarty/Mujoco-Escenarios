@@ -118,7 +118,9 @@ OBS_DIM = 3 + 3 + 3 + 2 + 3 * N_JOINTS   # 98 con 29 DOF, 80 con 23 DOF
 GRAVITY_WORLD = np.array([0.0, 0.0, -1.0])
 LIDAR_BODY = "torso_link"
 LIDAR_OFFSET = np.array([0.12, 0.0, 0.23])  # mismo punto que head_camera, en el marco del torso
-LIDAR_HZ = 10.0
+LIDAR_HZ = float(os.environ.get("G1_LIDAR_HZ", 10.0))   # el modo demo lo baja: con escaneos de millones de caras el LiDAR es lo mas lento
+LIDAR_PASO_AZ = float(os.environ.get("G1_LIDAR_PASO_AZ", 1.0))   # grados entre rayos de un giro
+LIDAR_N_ELEV = int(os.environ.get("G1_LIDAR_N_ELEV", 16))       # cantidad de elevaciones (de -7 a 52 grados)
 LIDAR_RANGE = (0.1, 20.0)  # m
 LIDAR_GEOMGROUP = np.array([1, 1, 0, 0, 0, 0], dtype=np.uint8)  # solo entorno, no el robot
 RGBD_CAMERA = "head_camera"
@@ -348,8 +350,8 @@ def get_base_ang_vel(data, addr):
 
 
 def lidar_init(model):
-    az = np.deg2rad(np.arange(0.0, 360.0, 1.0))
-    el = np.deg2rad(np.linspace(-7.0, 52.0, 16))
+    az = np.deg2rad(np.arange(0.0, 360.0, LIDAR_PASO_AZ))
+    el = np.deg2rad(np.linspace(-7.0, 52.0, LIDAR_N_ELEV))
     A, E = np.meshgrid(az, el)
     dirs = np.stack([np.cos(E) * np.cos(A), np.cos(E) * np.sin(A), np.sin(E)], axis=-1).reshape(-1, 3)
     return {"dirs": dirs, "n": len(dirs),
@@ -606,6 +608,8 @@ def main():
         usar_slam = bool(cfg_nav.get("pose_estimada"))
     else:
         usar_slam = False
+    recorrido = {"puntos": json.loads(os.environ["G1_RECORRIDO"]), "iniciado": False, "hecho": False, "t0": 0.0,
+                 "min_s": float(os.environ.get("G1_RECORRIDO_MIN_S", 0))} if os.environ.get("G1_RECORRIDO") else None   # [[x, y], ...] que el modo demo recorre antes de inspeccionar
     explorando = bool(cfg_nav.get("explorar"))   # el robot decide solo a donde ir: siempre la frontera alcanzable mas cercana
     ex = exploracion.explorar_crear()
     inspeccionando = bool(cfg_nav.get("inspeccionar"))   # despues de explorar, va a sacar fotos de todas las paredes
@@ -826,7 +830,24 @@ def main():
                     print(f"[g1_nav] slam: {slam_vivo.slam_resumen(sl)}")
                 if explorando and sl["n"] > 10:
                     explorar_fin = ex["terminada"] or data.time > cfg_nav.get("explorar_max_s", 900)
-                    if not explorar_fin:
+                    if recorrido is not None and not recorrido["hecho"]:   # modo demo: primero una vuelta fija por la sala (se ve caminar y el mapa queda completo)
+                        if not recorrido["iniciado"]:
+                            waypoints[:] = [list(p) for p in recorrido["puntos"]]
+                            nav_state["current_idx"] = 0
+                            nav_state["waiting_at_waypoint"] = False
+                            recorrido["iniciado"] = True
+                            recorrido["t0"] = time.time()
+                            print(f"[g1_nav] recorrido de la sala: {len(waypoints)} puntos {recorrido['puntos']}")
+                        elif nav_state["current_idx"] >= len(waypoints) - 1 and nav_state["waiting_at_waypoint"] and time.time() - recorrido["t0"] < recorrido["min_s"]:
+                            waypoints[:] = [list(p) for p in recorrido["puntos"]]   # otra vuelta: todavia no paso el tiempo minimo (en segundos reales)
+                            nav_state["current_idx"] = 0
+                            nav_state["waiting_at_waypoint"] = False
+                            print(f"[g1_nav] recorrido de la sala: otra vuelta ({time.time() - recorrido['t0']:.0f} s reales de {recorrido['min_s']:.0f})")
+                        elif nav_state["current_idx"] >= len(waypoints) - 1 and nav_state["waiting_at_waypoint"]:
+                            recorrido["hecho"] = True
+                            ex["terminada"] = True
+                            print(f"[g1_nav] recorrido de la sala terminado a los {data.time:.0f} s")
+                    elif not explorar_fin:
                         wp_ex, msg_ex = exploracion.explorar_paso(sl, base_pos[:2], ex, waypoints, nav_state["current_idx"], nav_state["waiting_at_waypoint"])
                         if msg_ex and "corregida" not in msg_ex:
                             print(f"[g1_nav] exploracion: {msg_ex}")
